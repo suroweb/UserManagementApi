@@ -1,0 +1,54 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Logs
+logs/
+*.log
+
+# Runtime files
+*.exe
+*.pdb
+*.dll
+
+# NuGet packages
+*.nupkg
+packages/
+.nuget/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# appsettings with secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# Entity Framework
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
