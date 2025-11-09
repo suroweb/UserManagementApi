@@ -1,16 +1,16 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using UserManagementAPI.Models;
+using UserManagementAPI.Models.DTOs;
 
-namespace UserManagementAPI.Services
+namespace UserManagementAPI.Services;
+
+/// <summary>
+/// User service interface for business logic operations
+/// </summary>
+public interface IUserService
 {
-    public interface IUserService
-    {
-        Task<IEnumerable<User>> GetAllUsersAsync();
-        Task<User> GetUserByIdAsync(int id);
-        Task<User> CreateUserAsync(User user);
-        Task<User> UpdateUserAsync(int id, User user);
-        Task<bool> DeleteUserAsync(int id);
-        Task<bool> IsEmailDuplicateAsync(string email, int? excludeUserId = null);
-    }
+    Task<PaginatedResult<UserDto>> GetAllUsersAsync(int pageNumber, int pageSize, string? searchTerm, string? sortBy, bool sortDescending);
+    Task<UserDto?> GetUserByIdAsync(int id);
+    Task<UserDto> CreateUserAsync(CreateUserDto createUserDto);
+    Task<UserDto> UpdateUserAsync(int id, UpdateUserDto updateUserDto);
+    Task<bool> ChangePasswordAsync(int id, ChangePasswordDto changePasswordDto);
+    Task<bool> DeleteUserAsync(int id);
 }

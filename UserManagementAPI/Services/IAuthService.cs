@@ -1,11 +1,14 @@
-using System.Threading.Tasks;
 using UserManagementAPI.Models;
 
-namespace UserManagementAPI.Services
+namespace UserManagementAPI.Services;
+
+/// <summary>
+/// Authentication service interface
+/// </summary>
+public interface IAuthService
 {
-    public interface IAuthService
-    {
-        Task<AuthToken> GenerateTokenAsync(string username, string password);
-        bool ValidateToken(string token);
-    }
+    Task<AuthToken?> AuthenticateAsync(string email, string password);
+    Task<AuthToken?> RefreshTokenAsync(string refreshToken);
+    Task<bool> ValidateTokenAsync(string token);
+    Task RevokeTokenAsync(string refreshToken);
 }
